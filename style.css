@@ -150,7 +150,13 @@ button {
     padding: 15px;
 }
 
-#logo-upload.file-upload-label {
+#logo-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.file-upload-button {
     display: inline-block;
     width: 100%;
     padding: 10px;
@@ -158,6 +164,38 @@ button {
     border-radius: 4px;
     text-align: center;
     cursor: pointer;
+    background-color: #f8fafc;
+    color: #475569;
+}
+
+#logo-preview-container {
+    position: relative;
+    margin-top: 10px;
+}
+
+#logo-preview {
+    max-width: 100%;
+    max-height: 150px;
+}
+
+#remove-logo-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 10px;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+}
+
+#logo-upload-button.hidden {
+    display: none;
 }
 
 .custom-input {
