@@ -8,7 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const letterHeightButtons = document.querySelectorAll('.segmented-buttons button');
     const letterMaterialSelect = document.getElementById('letter-material');
     const floorTypeSelect = document.getElementById('floor-type');
+    const logoUploadButton = document.getElementById('logo-upload-button');
     const logoUploadInput = document.getElementById('logo-upload-input');
+    const logoPreview = document.getElementById('logo-preview');
+    const logoPreviewContainer = document.getElementById('logo-preview-container');
+    const removeLogoButton = document.getElementById('remove-logo-button');
     const customHeightContainer = document.getElementById('custom-height-container');
     const customHeightInput = document.getElementById('custom-height-input');
     const currencySelect = document.getElementById('currency');
@@ -54,6 +58,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // --- Helper function to activate buttons ---
+    const setActiveButton = (buttons, value, isNumeric = false) => {
+        let valueFound = false;
+        buttons.forEach(btn => {
+            const btnValue = isNumeric ? parseInt(btn.textContent.replace('cm', '')) : btn.textContent;
+            if (btnValue === value) {
+                btn.classList.add('active');
+                valueFound = true;
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        return valueFound;
+    };
+
     // --- Main Calculation and UI Update Function ---
     const updateSummary = () => {
         const text = signTextInput.value;
@@ -61,8 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const font = fontSelect.value;
         const fontTheme = fontThemeSelect.value;
         const letterType = document.querySelector('.toggle-buttons button.active').textContent;
-        const activeHeightButton = document.querySelector('.segmented-buttons button.active');
-        const letterHeightValue = activeHeightButton.textContent;
+        const activeHeightButton = Array.from(letterHeightButtons).find(btn => btn.classList.contains('active'));
+        const letterHeightValue = activeHeightButton ? activeHeightButton.textContent : '0cm';
         const letterMaterial = letterMaterialSelect.value;
         const floorType = floorTypeSelect.value;
         const selectedCurrency = currencySelect.value;
@@ -120,8 +139,53 @@ document.addEventListener('DOMContentLoaded', () => {
         updateSummary();
     });
 
-    logoUploadInput.addEventListener('change', () => {
-        hasLogo = logoUploadInput.files.length > 0;
+    logoUploadButton.addEventListener('click', () => {
+        logoUploadInput.click();
+    });
+
+    logoUploadInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            hasLogo = true;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                logoPreview.src = e.target.result;
+                logoPreviewContainer.style.display = 'block';
+                logoUploadButton.classList.add('hidden');
+            }
+            reader.readAsDataURL(file);
+
+            mockAIService(file).then(data => {
+                signTextInput.value = data.text;
+                fontSelect.value = data.font;
+                letterMaterialSelect.value = data.material;
+
+                setActiveButton(letterTypeButtons, data.letterType);
+                const heightFound = setActiveButton(letterHeightButtons, data.height, true);
+
+                if (!heightFound) {
+                    const customButton = Array.from(letterHeightButtons).find(btn => btn.textContent === 'Custom');
+                    if (customButton) {
+                        setActiveButton(letterHeightButtons, 'Custom');
+                        customHeightContainer.style.display = 'block';
+                        customHeightInput.value = data.height;
+                    }
+                }
+
+                updateSummary();
+            });
+        } else {
+            hasLogo = false;
+        }
+        updateSummary();
+    });
+
+    removeLogoButton.addEventListener('click', () => {
+        logoUploadInput.value = '';
+        hasLogo = false;
+        logoPreview.src = '#';
+        logoPreviewContainer.style.display = 'none';
+        logoUploadButton.classList.remove('hidden');
         updateSummary();
     });
 
@@ -145,6 +209,22 @@ document.addEventListener('DOMContentLoaded', () => {
             updateSummary();
         });
     });
+
+    // --- Mock AI Service ---
+    const mockAIService = (imageData) => {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                console.log('AI Service processing image:', imageData.name);
+                resolve({
+                    text: "Your Text",
+                    font: "Arial",
+                    height: 25,
+                    material: "Wood",
+                    letterType: "Lighted"
+                });
+            }, 1000);
+        });
+    };
 
     // --- Initial Calculation ---
     updateSummary();

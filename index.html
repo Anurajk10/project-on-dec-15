@@ -41,7 +41,13 @@
                     </div>
                     <div class="form-group">
                         <label for="logo-upload-input">Logo Upload</label>
-                        <label id="logo-upload" for="logo-upload-input" class="file-upload-label">Upload Logo (PNG, JPG, SVG)</label>
+                        <div id="logo-upload-container">
+                            <button id="logo-upload-button" class="file-upload-button">Upload Logo (PNG, JPG, SVG)</button>
+                            <div id="logo-preview-container" style="display: none;">
+                                <img id="logo-preview" src="#" alt="Your logo"/>
+                                <button id="remove-logo-button">Remove</button>
+                            </div>
+                        </div>
                         <input type="file" id="logo-upload-input" accept=".png,.jpg,.jpeg,.svg" style="display: none;">
                     </div>
                 </div>
