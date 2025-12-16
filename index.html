@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sign Text</h1>
+    </header>
+    <main>
+        <div class="calculator">
+            <div class="options">
+                <div class="card">
+                    <h2>1. TEXT AND LOGO</h2>
+                    <div class="form-group">
+                        <label for="sign-text">Sign Text</label>
+                        <input type="text" id="sign-text" value="Sign Text">
+                    </div>
+                    <div class="form-group">
+                        <label for="sign-font">Sign Font</label>
+                        <input type="text" id="sign-font-search" placeholder="Search fonts...">
+                        <select id="sign-font-select">
+                            <option>Arial</option>
+                            <option>Verdana</option>
+                            <option>Helvetica</option>
+                            <option>Times New Roman</option>
+                            <option>Courier New</option>
+                            <option>Georgia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="font-theme">Font Theme</label>
+                        <select id="font-theme">
+                            <option>Classic 3D: Bold with 3D shadow effect</option>
+                            <option>Neon Style: Glowing effect</option>
+                            <option>Vintage Look: Rustic and weathered</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="logo-upload-input">Logo Upload</label>
+                        <label id="logo-upload" for="logo-upload-input" class="file-upload-label">Upload Logo (PNG, JPG, SVG)</label>
+                        <input type="file" id="logo-upload-input" accept=".png,.jpg,.jpeg,.svg" style="display: none;">
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>2. SELECT LETTER</h2>
+                    <div class="form-group">
+                        <label>Letter Type</label>
+                        <div class="toggle-buttons">
+                            <button>Lighted</button>
+                            <button class="active">Non-Lighted</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="letter-material">Letter Material</label>
+                        <select id="letter-material">
+                            <option>Acrylic</option>
+                            <option>Wood</option>
+                            <option>Metal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Letter Height</label>
+                        <div class="segmented-buttons">
+                            <button>10cm</button>
+                            <button class="active">20cm</button>
+                            <button>30cm</button>
+                            <button>Custom</button>
+                        </div>
+                        <div id="custom-height-container" style="display: none; margin-top: 10px;">
+                            <input type="number" id="custom-height-input" placeholder="Enter height in cm" class="custom-input">
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>3. SELECT FLOOR</h2>
+                    <div class="form-group">
+                        <label for="floor-type">Floor Type</label>
+                        <select id="floor-type">
+                            <option>No Floor</option>
+                            <option>Basic Stand</option>
+                            <option>Premium Stand</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="price-summary">
+                <div class="card">
+                    <h2>4. PRICE & CURRENCY</h2>
+                    <div class="form-group">
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="AED">AED</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                    </div>
+                    <div class="price-breakdown">
+                        <h3>Price Breakdown</h3>
+                        <p>Letter Price: <span id="letter-price">450.00</span> <span class="currency-symbol"></span></p>
+                    </div>
+                    <div class="total-price">
+                        <h3>Total Price</h3>
+                        <p><span id="total-price">450.00</span> <span class="currency-symbol"></span></p>
+                    </div>
+                    <div class="summary-details">
+                        <p>Text Length: <span id="summary-text-length">9 characters</span></p>
+                        <p>Letter Type: <span id="summary-letter-type">Non-Lighted</span></p>
+                        <p>Material: <span id="summary-material">Acrylic</span></p>
+                        <p>Height: <span id="summary-height">20 cm</span></p>
+                    </div>
+                    <button class="quote-button">Request Quote</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
