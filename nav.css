@@ -1,0 +1,26 @@
+/* Global navigation styles */
+.top-nav {
+    background-color: #1e293b;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.top-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    background-color: #2563eb;
+}

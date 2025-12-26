@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dress Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="dress-shop.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="signage-calculator.html">Signage Calculator</a>
+        <a href="dress-shop.html" class="active">Dress Shop</a>
+    </nav>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3>Brand</h3>
+                <div class="filter-group">
+                    <label><input type="checkbox" name="brand" value="brand-a"> Brand A</label>
+                    <label><input type="checkbox" name="brand" value="brand-b"> Brand B</label>
+                    <label><input type="checkbox" name="brand" value="brand-c"> Brand C</label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h3>Gender</h3>
+                <div class="filter-group">
+                    <label><input type="checkbox" name="gender" value="men"> Men</label>
+                    <label><input type="checkbox" name="gender" value="women"> Women</label>
+                    <label><input type="checkbox" name="gender" value="kids"> Kids</label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="price-inputs">
+                    <input type="number" placeholder="Min" id="price-min">
+                    <span>-</span>
+                    <input type="number" placeholder="Max" id="price-max">
+                </div>
+            </div>
+        </aside>
+        <main class="product-grid">
+            <!--
+            Product card template:
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250" alt="Product Name">
+                <div class="product-info">
+                    <h3 class="product-name">Product Name</h3>
+                    <p class="brand-name">Brand Name</p>
+                    <p class="gender-category">Gender</p>
+                    <p class="product-price">$99.99</p>
+                    <button class="view-details-btn">View Details</button>
+                </div>
+            </div>
+             -->
+        </main>
+    </div>
+    <script src="dress-shop.js"></script>
+</body>
+</html>
